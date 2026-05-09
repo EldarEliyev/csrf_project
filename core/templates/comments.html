@@ -1,0 +1,19 @@
+<form method="POST">
+    {% csrf_token %}
+    
+    <input type="text" name="user_name" placeholder="Adınız">
+    <textarea name="text" placeholder="Rəyiniz"></textarea>
+    <button type="submit">Göndər</button>
+</form>
+
+<hr>
+
+<h3>Rəylər:</h3>
+<ul>
+    {% for comment in comments %}
+        <li>
+            <strong>{{ comment.user_name }}:</strong> 
+            {{ comment.text }}
+        </li>
+    {% endfor %}
+</ul>
